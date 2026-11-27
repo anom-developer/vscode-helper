@@ -15,7 +15,7 @@
 <br/>
 
 <a href="#-возможности-features">
-  <img src="media/demo.svg" alt="VSCode Helper Live Diagnostics and QuickFix Demo" width="100%" />
+  <img src="media/demo.gif" alt="VSCode Helper Live Diagnostics and QuickFix Demo" width="100%" />
 </a>
 
 </div>
@@ -75,7 +75,7 @@ npm run package
 - `no-var` — замена устаревшего `var` на `const`/`let` *(авто-исправление)*
 - `eqeqeq` — строгое равенство `===` и `!==` вместо `==` и `!=` *(авто-исправление)*
 - `no-debugger` — случайный `debugger;` в коде *(авто-исправление: удаление)*
-- `no-nan-compare` — предотвращает бесполезные проверки `x === NaN` *(авто-исправление)*
+- `no-nan-compare` — предотвращает бесполезные проверки `x === NaN`
 - `no-console` — предупреждение о `console.log/warn/error` перед релизом
 - `no-alert` — блокирующие модальные окна `alert()`, `confirm()`, `prompt()`
 - `empty-catch` — пустые блоки `catch {}` без логирования *(авто-исправление)*
@@ -201,7 +201,7 @@ npm run compile
 # Проверка кода линтером ESLint
 npm run lint
 
-# Запуск тестов (19 юнит-тестов)
+# Запуск тестов (25 юнит-тестов)
 npm test
 
 # Сборка пакета .vsix
