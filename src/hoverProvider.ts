@@ -84,8 +84,6 @@ export class HelperHoverProvider implements vscode.HoverProvider {
     }
 
     const md = new vscode.MarkdownString();
-    md.isTrusted = true;
-    md.supportHtml = true;
 
     md.appendMarkdown('### 🛠 VSCode Helper\n\n');
 
@@ -102,7 +100,7 @@ export class HelperHoverProvider implements vscode.HoverProvider {
         if (issue.suggestion) {
           md.appendMarkdown(`> 💡 *${issue.suggestion}*\n\n`);
         }
-        if (issue.fix) {
+        if (issue.fix !== undefined) {
           const shortcut = process.platform === 'darwin' ? 'Cmd+.' : 'Ctrl+.';
           const autoFixText = isRu
             ? `*[Доступно авто-исправление по нажатию ${shortcut}]*`

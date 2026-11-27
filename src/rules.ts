@@ -693,7 +693,6 @@ export const RUST_RULES: LanguageRule[] = [
 
 // ─── Generic rules (all languages) ────────────────────────────────────────────
 export const GENERIC_RULES: LanguageRule[] = [
-  CYRILLIC_IN_CODE_RULE,
   {
     id: 'trailing-whitespace',
     description: 'Line has trailing whitespace',
@@ -802,7 +801,7 @@ export function analyzeDocument(
         const isStringEntry = /^(?:['"`].*['"`],?|(?:\w+|['"`].*['"`])\s*:\s*['"`].*['"`],?)$/.test(trimmed);
 
         if (!isCommentOrImport && !isStringEntry) {
-          if (!options.minSeverity || DiagnosticSeverity.Hint <= options.minSeverity) {
+          if (options.minSeverity === undefined || DiagnosticSeverity.Hint <= options.minSeverity) {
             const isRu = getEffectiveLanguage() === 'ru';
             issues.push({
               line: i,

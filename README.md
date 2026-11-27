@@ -15,7 +15,7 @@
 <br/>
 
 <a href="#-возможности-features">
-  <img src="media/demo.gif" alt="VSCode Helper Live Diagnostics and QuickFix Demo" width="100%" />
+  <img src="media/demo.svg" alt="VSCode Helper Live Diagnostics and QuickFix Demo" width="100%" />
 </a>
 
 </div>
@@ -24,7 +24,7 @@
 
 ## 📥 Как установить расширение (Installation)
 
-Файл готового расширения `vscode-helper-0.2.0.vsix` уже собран и находится прямо в корне проекта! Любой пользователь может установить его за пару секунд:
+Скачайте готовый `.vsix` из раздела [Releases](https://github.com/anom-developer/vscode-helper/releases) или соберите его локально (`npm run package`):
 
 ### Способ 1: Через интерфейс VS Code (Графический интерфейс)
 1. Откройте **VS Code**.

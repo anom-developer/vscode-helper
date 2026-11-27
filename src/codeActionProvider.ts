@@ -28,7 +28,7 @@ export class HelperCodeActionProvider implements vscode.CodeActionProvider {
       if (!range.intersection(issueRange)) continue;
 
       // 1. Auto-fix action
-      if (issue.fix) {
+      if (issue.fix !== undefined) {
         const fixAction = new vscode.CodeAction(
           msg.actionFix(issue.code),
           vscode.CodeActionKind.QuickFix
@@ -71,7 +71,7 @@ export class HelperCodeActionProvider implements vscode.CodeActionProvider {
     }
 
     // 4. "Fix All" action
-    const fixableCount = issues.filter((i) => i.fix).length;
+    const fixableCount = issues.filter((i) => i.fix !== undefined).length;
     if (fixableCount > 0) {
       const fixAll = new vscode.CodeAction(
         msg.actionFixAll(fixableCount),

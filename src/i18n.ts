@@ -28,9 +28,10 @@ export function getEffectiveLanguage(): Language {
     if (vsc.env.language.toLowerCase().startsWith('ru')) {
       return 'ru';
     }
+    return 'en';
   }
 
-  return 'ru'; // Default to Russian as requested by user
+  return 'en';
 }
 
 export const CYRILLIC_HOMOGLYPHS: Record<string, string> = {
@@ -44,6 +45,7 @@ export const CYRILLIC_HOMOGLYPHS: Record<string, string> = {
   'у': 'y',
   'і': 'i',
   'ј': 'j',
+  'ѕ': 's',
   // Uppercase
   'А': 'A',
   'В': 'B',
@@ -56,7 +58,10 @@ export const CYRILLIC_HOMOGLYPHS: Record<string, string> = {
   'Р': 'P',
   'Т': 'T',
   'Х': 'X',
-  'У': 'Y'
+  'У': 'Y',
+  'І': 'I',
+  'Ј': 'J',
+  'Ѕ': 'S'
 };
 
 export function replaceCyrillicHomoglyphs(text: string): string {
