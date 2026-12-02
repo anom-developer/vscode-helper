@@ -38,7 +38,7 @@
 
 <br/>
 
-<img src="media/demo.svg" alt="VSCode Helper Animated Demo" width="100%" />
+<img src="media/demo.gif" alt="VSCode Helper Animated Demo" width="100%" />
 
 </div>
 
