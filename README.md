@@ -1,215 +1,122 @@
 <div align="center">
 
-<img src="icon.png" width="96" height="96" alt="VSCode Helper Logo" />
+<img src="icon.png" width="96" height="96" alt="VSCode Helper Icon" />
 
 # 🛠️ VSCode Helper
 
-**Умный помощник для VS Code**: подсветка проблем, подсказки лучших практик, обнаружение ошибок и автоматическое исправление кода (Quick Fix) в один клик.
+### **Smart Multi-Language Diagnostics, Quick Fixes, Secret Detection & Bilingual Code Intelligence**
 
-[![CI](https://github.com/anom-developer/vscode-helper/actions/workflows/ci.yml/badge.svg)](https://github.com/anom-developer/vscode-helper/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-0.2.0-007acc.svg?style=flat-square)](package.json)
-[![VS Code](https://img.shields.io/badge/VS%20Code-%5E1.85.0-007acc?style=flat-square&logo=visualstudiocode&logoColor=white)](https://code.visualstudio.com/)
-[![Languages](https://img.shields.io/badge/languages-JS%20%7C%20TS%20%7C%20Python%20%7C%20Java%20%7C%20C%2FC%2B%2B%20%7C%20Go%20%7C%20Rust-blueviolet?style=flat-square)](#-поддерживаемые-языки-и-правила-rules)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg?style=flat-square)](LICENSE)
+<p>
+  <a href="https://github.com/anom-developer/vscode-helper/actions/workflows/ci.yml">
+    <img src="https://github.com/anom-developer/vscode-helper/actions/workflows/ci.yml/badge.svg" alt="CI Status" />
+  </a>
+  <a href="package.json">
+    <img src="https://img.shields.io/badge/version-0.2.0-00ff9d?style=for-the-badge" alt="Version 0.2.0" />
+  </a>
+  <a href="package.json">
+    <img src="https://img.shields.io/badge/VS_Code-%5E1.85.0-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white" alt="VS Code ^1.85.0" />
+  </a>
+  <a href="package.json">
+    <img src="https://img.shields.io/badge/TypeScript-5.3-3178c6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/license-MIT-a78bfa?style=for-the-badge" alt="MIT License" />
+  </a>
+</p>
+
+<p>
+  <a href="#-features"><b>✨ Features</b></a>
+  &nbsp;·&nbsp;
+  <a href="#-supported-languages--rules"><b>🌍 Languages & Rules</b></a>
+  &nbsp;·&nbsp;
+  <a href="#-commands--settings"><b>⚙️ Commands & Settings</b></a>
+  &nbsp;·&nbsp;
+  <a href="CONTRIBUTORS.md"><b>👥 Contributors</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/anom-developer/vscode-helper/issues"><b>🐛 Report Bug</b></a>
+</p>
 
 <br/>
 
-<a href="#-возможности-features">
-  <img src="media/demo.gif" alt="VSCode Helper Live Diagnostics and QuickFix Demo" width="100%" />
-</a>
+<img src="media/demo.gif" alt="VSCode Helper Demo" width="100%" />
 
 </div>
 
 ---
 
-## 📥 Как установить расширение (Installation)
+## ✨ Features
 
-Скачайте готовый `.vsix` из раздела [Releases](https://github.com/anom-developer/vscode-helper/releases) или соберите его локально (`npm run package`):
-
-### Способ 1: Через интерфейс VS Code (Графический интерфейс)
-1. Откройте **VS Code**.
-2. Перейдите во вкладку **Расширения** (`Ctrl + Shift + X` на Windows/Linux или `Cmd + Shift + X` на macOS).
-3. Нажмите на значок **`...` (Ещё)** в правом верхнем углу панели расширений.
-4. Выберите пункт **Установить из VSIX...** (*Install from VSIX...*).
-5. Выберите файл `vscode-helper-0.2.0.vsix` из этой папки. Расширение сразу готово к работе!
+- **⚡ Instant Multi-Language Linting** — Real-time & on-save diagnostics for **14 languages**: JavaScript, TypeScript, JSX/TSX, Python, Java, C, C++, Go, Rust, JSON, HTML, CSS, and Markdown.
+- **🔧 One-Click Quick Fixes & Fix-on-Save** — String-and-comment-aware auto-fixes (`Ctrl+.` / `Cmd+.`) plus `VSCode Helper: Fix All Issues in File` and optional `vscodeHelper.fixOnSave`.
+- **🔍 Workspace-Wide Scanner** — Analyze your entire repository in one command (`VSCode Helper: Analyze Entire Workspace`) and view every issue in the Problems panel.
+- **🔒 Hardcoded Secret & Homoglyph Guard** — Catches leaked API keys/tokens (`sk-...`, `ghp_...`, `AKIA...`) and accidental Cyrillic homoglyphs (`а`, `с`, `е`, `о`, `р`, `х`) inside code identifiers with 1-click auto-replacement.
+- **🌍 Full Bilingual Support (EN / RU)** — Auto-detects VS Code locale or switches manually between English and Russian for diagnostics, hover docs, status bar, and menus.
+- **🎨 Visual Editor Highlights & Hover Docs** — Subtle severity-colored borders, overview ruler markers, rich Markdown hover explanations, and smart code snippets.
 
 ---
 
-### Способ 2: Через командную строку (Терминал)
-Выполните одну команду в терминале:
+## 🌍 Supported Languages & Rules
 
-```bash
-code --install-extension vscode-helper-0.2.0.vsix
-```
+| Language | Key Rules |
+| :--- | :--- |
+| **JS / TS / React** | `no-var`, `eqeqeq`, `no-debugger`, `no-console`, `no-eval`, `empty-catch`, `nan-compare`, `cyrillic-in-code` |
+| **Python** | `py-bare-except`, `py-mutable-default`, `py-none-compare`, `cyrillic-in-code` |
+| **Java / C / C++** | `java-string-compare`, `c-unsafe-gets`, `cpp-null`, `cpp-goto`, `cyrillic-in-code` |
+| **Go / Rust** | `go-builtin-println`, `go-panic`, `rust-unwrap`, `rust-println`, `rust-unsafe`, `cyrillic-in-code` |
+| **CSS** | `css-important` (`!important` maintainability hint) |
+| **All Languages** | `hardcoded-secret`, `trailing-whitespace`, `long-line`, `TODO`/`FIXME`/`НАДО`/`ИСПРАВИТЬ` markers |
 
 ---
 
-### Способ 3: Сборка свежего .vsix своими руками
-Если вы внесли изменения в код и хотите собрать новый `.vsix`:
+## ⚙️ Commands & Settings
+
+### Commands (`Ctrl+Shift+P` / `Cmd+Shift+P`)
+
+| Command | Description |
+| :--- | :--- |
+| `VSCode Helper: Analyze Current File` | Run diagnostics on the active editor |
+| `VSCode Helper: Analyze Entire Workspace` | Scan up to 100 workspace files (excluding `node_modules`, `.git`, `dist`, `out`) |
+| `VSCode Helper: Fix All Issues in File` | Apply all safe auto-fixes in the active file |
+| `VSCode Helper: Show Suggestions List` | Open QuickPick navigator to jump to any issue |
+| `VSCode Helper: Show File Analysis Summary` | View severity breakdown and fixable count |
+| `VSCode Helper: Toggle Enable/Disable` | Quickly enable or disable the extension |
+| `VSCode Helper: Clear Diagnostics & Highlights` | Clear all diagnostics and editor decorations |
+
+### Key Settings
+
+| Setting | Default | Description |
+| :--- | :--- | :--- |
+| `vscodeHelper.enable` | `true` | Enable or disable VSCode Helper |
+| `vscodeHelper.language` | `"auto"` | Output language (`auto`, `ru`, `en`) |
+| `vscodeHelper.analyzeOnSave` | `true` | Analyze file automatically on save |
+| `vscodeHelper.fixOnSave` | `false` | Auto-fix safe issues when saving |
+| `vscodeHelper.analyzeOnType` | `false` | Live analysis while typing (300ms debounce) |
+| `vscodeHelper.severity` | `"hint"` | Minimum severity (`error`, `warning`, `information`, `hint`) |
+| `vscodeHelper.maxLineLength` | `120` | Threshold for `long-line` hints |
+| `vscodeHelper.disabledRules` | `[]` | Array of rule IDs to disable globally |
+
+---
+
+## 🛠️ Development & Testing
 
 ```bash
 npm install
-npm run package
-```
-Команда скомпилирует проект и упакует свежий файл `.vsix`.
-
----
-
-## ✨ Возможности (Features)
-
-| Функция | Описание |
-|---|---|
-| 🔍 **Обнаружение ошибок и антипаттернов** | Мгновенно выявляет потенциальные баги, утечки и устаревший синтаксис на сохранении или при вводе. |
-| 🔧 **Авто-исправление (QuickFix & Fix All)** | Исправление в один клик (`Ctrl+.` / `Cmd+.`): замена `var` на `const`, нестрогих равенств `==` на `===`, `== None` на `is None`, удаление `debugger;` и очистка висячих пробелов. |
-| 📊 **Информативная строка состояния (Status Bar)** | Индикатор в правом нижнем углу: `$(check) Helper: OK` или `$(warning) Helper: 3 issues`, клик по которому сразу открывает список рекомендаций. |
-| 🛡️ **Игнорирование правил (Inline Suppression)** | Добавление комментариев `// vscode-helper-disable-line` или `// vscode-helper-disable-next-line` одной кнопкой из меню QuickFix. |
-| 💡 **Умные подсказки при наведении (Hover)** | Наведите курсор на подчеркнутый код, чтобы прочитать подробное объяснение, почему это считается проблемой и как её решить. |
-| 🎨 **Визуальные маркеры (Decorations)** | Аккуратная подсветка в коде и метки на полосе прокрутки (Overview Ruler). |
-| 📝 **Сниппеты лучших практик** | Шаблоны для `try-catch` с логированием, безопасных функций, датаклассов, обработки ошибок в Go/Rust. |
-
----
-
-## 🔎 Поддерживаемые языки и правила (Rules)
-
-### 🟨 JavaScript / TypeScript
-- `no-var` — замена устаревшего `var` на `const`/`let` *(авто-исправление)*
-- `eqeqeq` — строгое равенство `===` и `!==` вместо `==` и `!=` *(авто-исправление)*
-- `no-debugger` — случайный `debugger;` в коде *(авто-исправление: удаление)*
-- `no-nan-compare` — предотвращает бесполезные проверки `x === NaN`
-- `no-console` — предупреждение о `console.log/warn/error` перед релизом
-- `no-alert` — блокирующие модальные окна `alert()`, `confirm()`, `prompt()`
-- `empty-catch` — пустые блоки `catch {}` без логирования *(авто-исправление)*
-- `no-eval` — критическая уязвимость вызова `eval()`
-- `magic-number` — предупреждение о магических числах без констант
-- `todo-comment` — подсветка `TODO`, `FIXME`, `HACK`, `BUG`
-
-### 🐍 Python
-- `py-bare-except` — опасный `except:` перехватывает `SystemExit` *(авто-исправление на `except Exception:`)*
-- `py-mutable-default` — изменяемые значения по умолчанию `def f(x=[])` или `def f(x={})`
-- `py-none-compare` — правильное сравнение с `None`: `is None` и `is not None` *(авто-исправление)*
-- `py-boolean-compare` — сравнения с булевыми значениями `== True` / `== False` (PEP 8)
-- `py-wildcard-import` — `from module import *` загрязняет пространство имен
-- `py-print` — использование `print()` вместо модуля `logging` в продакшене
-- `py-todo` — напоминания `# TODO`, `# FIXME`
-
-### ☕ Java
-- `java-string-eq` — сравнение строк через `==` вместо `.equals()`
-- `java-system-out` — прямой вывод в `System.out.println` вместо логгера
-- `java-print-stack-trace` — `e.printStackTrace()` в продакшене
-- `java-empty-catch` — пустой перехват исключений
-
-### ⚙️ C / C++
-- `c-unsafe-gets` — критически опасная функция `gets()` (удалена в C11)
-- `c-unsafe-strcpy` — риск переполнения буфера в `strcpy`, `strcat`, `sprintf`
-- `cpp-null` — устаревший макрос `NULL` в современном C++ *(авто-исправление на `nullptr`)*
-- `c-goto` — неструктурированные переходы `goto`
-
-### 🔷 Go
-- `go-builtin-println` — встроенный `println` вместо `fmt.Println` *(авто-исправление)*
-- `go-panic` — вызовы `panic()` в обычной бизнес-логике
-
-### 🦀 Rust
-- `rust-unwrap` — риск паники при `.unwrap()` без контекста ошибки
-- `rust-println` — использование `println!` вместо макросов библиотеки `log` / `tracing`
-- `rust-unsafe` — маркер блока `unsafe { ... }` для проверки инвариантов безопасности
-
-### 🌐 Общие правила (Generic)
-- `trailing-whitespace` — лишние пробелы в конце строк *(авто-исправление)*
-- `long-line` — слишком длинные строки (по умолчанию больше 120 символов)
-
----
-
-## 🛡️ Подавление проверок в коде (Suppression)
-
-Вы можете отключать проверки точечно прямо в кодовой базе:
-
-```typescript
-// Отключить все правила для следующей строки:
-// vscode-helper-disable-next-line
-var legacyVariable = 1;
-
-// Отключить конкретное правило для текущей строки:
-console.log("Debug info"); // vscode-helper-disable-line no-console
-
-/* vscode-helper-disable */
-// Целый блок кода без проверок
-/* vscode-helper-enable */
-```
-
-> **Совет:** Вы можете просто нажать `Ctrl+.` на проблемной строке и выбрать **«🛡️ Ignore rule on this line»**!
-
----
-
-## ⚙️ Настройки (Settings)
-
-В настройках VS Code (`settings.json`) доступны следующие параметры:
-
-```json
-{
-  // Включение/отключение помощника
-  "vscodeHelper.enable": true,
-
-  // Анализ файла при сохранении
-  "vscodeHelper.analyzeOnSave": true,
-
-  // Анализ на лету при наборе текста (с плавной задержкой 300мс)
-  "vscodeHelper.analyzeOnType": false,
-
-  // Минимальный уровень серьезности для отображения: "error", "warning", "information", "hint"
-  "vscodeHelper.severity": "hint",
-
-  // Визуальное выделение рамочками в редакторе
-  "vscodeHelper.showDecorations": true,
-
-  // Отображение счетчика в строке состояния
-  "vscodeHelper.showStatusBar": true,
-
-  // Порог максимальной длины строки
-  "vscodeHelper.maxLineLength": 120,
-
-  // Список глобально отключенных правил
-  "vscodeHelper.disabledRules": [
-    "magic-number"
-  ]
-}
+npm run compile   # Compile TypeScript -> out/
+npm run lint      # Run ESLint
+npm test          # Run unit test suite
+npm run package   # Build .vsix package
 ```
 
 ---
 
-## ⌨️ Команды (Commands)
+## 🤝 Contributing & Contributors
 
-Откройте командную палитру (`Ctrl+Shift+P` / `Cmd+Shift+P`):
+- Meet the contributors in [`CONTRIBUTORS.md`](CONTRIBUTORS.md).
+- See [`CHANGELOG.md`](CHANGELOG.md) for release history.
 
-- `VSCode Helper: Analyze Current File` — запустить полный анализ текущего файла
-- `VSCode Helper: Fix All Issues in File` — применить все автоматические исправления в файле
-- `VSCode Helper: Show Suggestions List` — открыть быстрый список найденных замечаний с переходом к строке
-- `VSCode Helper: Toggle Enable/Disable` — быстро включить или выключить помощник
-- `VSCode Helper: Clear Diagnostics & Highlights` — очистить подсветку и замечания
-- `VSCode Helper: Show File Analysis Summary` — показать подробную сводку (кол-во ошибок, предупреждений, подсказок)
+<div align="center">
 
----
+Made with ❤️ by **[anom-developer](https://github.com/anom-developer)** and **[contributors](CONTRIBUTORS.md)**  
+Released under the [MIT License](LICENSE)
 
-## 🧪 Тестирование и разработка
-
-```bash
-# Установка зависимостей
-npm install
-
-# Компиляция TypeScript
-npm run compile
-
-# Проверка кода линтером ESLint
-npm run lint
-
-# Запуск тестов (25 юнит-тестов)
-npm test
-
-# Сборка пакета .vsix
-npm run package
-```
-
----
-
-## 📄 Лицензия
-
-MIT © 2026 [anom-developer](https://github.com/anom-developer)
+</div>

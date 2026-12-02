@@ -717,6 +717,37 @@ export const GENERIC_RULES: LanguageRule[] = [
       getEffectiveLanguage() === 'ru'
         ? `💡 Длина строки ${m[0].length} символов — рекомендуется разбить (макс. 120).`
         : `💡 Line is ${m[0].length} characters — consider breaking it up (max 120).`
+  },
+  {
+    id: 'hardcoded-secret',
+    description: 'Potential hardcoded API key, token, or secret',
+    pattern: /(?:api[_-]?key|secret|token|password)\s*[:=]\s*['"](?:sk-[A-Za-z0-9_-]{16,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|[A-Za-z0-9+/_-]{24,})['"]/gi,
+    severity: DiagnosticSeverity.Error,
+    message: () =>
+      getEffectiveLanguage() === 'ru'
+        ? '🔒 Обнаружен возможный захардкоженный секрет или API-ключ. Вынесите его в переменные окружения.'
+        : '🔒 Potential hardcoded secret or API key detected. Move credentials to environment variables.',
+    suggestion:
+      getEffectiveLanguage() === 'ru'
+        ? 'Используйте process.env / os.environ или секрет-менеджер вместо хранения ключей в коде.'
+        : 'Use process.env / os.environ or a secrets manager instead of committing credentials.'
+  }
+];
+
+export const CSS_RULES: LanguageRule[] = [
+  {
+    id: 'css-important',
+    description: 'Avoid overusing !important in CSS',
+    pattern: /!important\b/g,
+    severity: DiagnosticSeverity.Hint,
+    message: () =>
+      getEffectiveLanguage() === 'ru'
+        ? '💡 Использование `!important` усложняет каскад стилей. Повысьте специфичность селектора.'
+        : '💡 `!important` overrides specificity and makes stylesheets harder to maintain.',
+    suggestion:
+      getEffectiveLanguage() === 'ru'
+        ? 'Уточните селектор или используйте CSS-переменные вместо `!important`.'
+        : 'Increase selector specificity or use CSS custom properties instead of `!important`.'
   }
 ];
 
@@ -740,6 +771,8 @@ export function getRulesForLanguage(languageId: string): LanguageRule[] {
       return [...GO_RULES, ...base];
     case 'rust':
       return [...RUST_RULES, ...base];
+    case 'css':
+      return [...CSS_RULES, ...base];
     default:
       return base;
   }

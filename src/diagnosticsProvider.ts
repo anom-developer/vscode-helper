@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { analyzeDocument, CodeIssue } from './rules';
+import { analyzeDocument, CodeIssue, isInsideStringOrComment } from './rules';
 import { getMsg, replaceCyrillicHomoglyphs } from './i18n';
 
 export class HelperDiagnosticsProvider {
@@ -101,19 +101,37 @@ export class HelperDiagnosticsProvider {
         } else if (issue.code === 'trailing-whitespace') {
           currentText = currentText.trimEnd();
         } else if (issue.code === 'no-var') {
-          currentText = currentText.replace(/\bvar\b/, 'const');
+          currentText = currentText.replace(/\bvar\b/g, (m, offset: number) =>
+            isInsideStringOrComment(currentText, offset) ? m : 'const'
+          );
         } else if (issue.code === 'no-debugger') {
-          currentText = currentText.replace(/\bdebugger\s*;?/, '').trimEnd();
+          currentText = currentText.replace(/\bdebugger\s*;?/, (m, offset: number) =>
+            isInsideStringOrComment(currentText, offset) ? m : ''
+          ).trimEnd();
         } else if (issue.code === 'eqeqeq') {
           currentText = currentText
-            .replace(/([^=!<>])==(?!=)([^=])/g, '$1===$2')
-            .replace(/([^=!<>])!=(?!=)([^=])/g, '$1!==$2');
+            .replace(/([^=!<>])==(?!=)([^=])/g, (m, p1: string, p2: string, offset: number) =>
+              isInsideStringOrComment(currentText, offset + p1.length) ? m : `${p1}===${p2}`
+            )
+            .replace(/([^=!<>])!=(?!=)([^=])/g, (m, p1: string, p2: string, offset: number) =>
+              isInsideStringOrComment(currentText, offset + p1.length) ? m : `${p1}!==${p2}`
+            );
         } else if (issue.code === 'py-bare-except') {
-          currentText = currentText.replace(/except\s*:/, 'except Exception:');
+          currentText = currentText.replace(/except\s*:/, (m, offset: number) =>
+            isInsideStringOrComment(currentText, offset) ? m : 'except Exception:'
+          );
         } else if (issue.code === 'py-none-compare') {
-          currentText = currentText.replace(/==\s*None\b/g, 'is None').replace(/!=\s*None\b/g, 'is not None');
+          currentText = currentText
+            .replace(/==\s*None\b/g, (m, offset: number) =>
+              isInsideStringOrComment(currentText, offset) ? m : 'is None'
+            )
+            .replace(/!=\s*None\b/g, (m, offset: number) =>
+              isInsideStringOrComment(currentText, offset) ? m : 'is not None'
+            );
         } else if (issue.code === 'cpp-null') {
-          currentText = currentText.replace(/\bNULL\b/g, 'nullptr');
+          currentText = currentText.replace(/\bNULL\b/g, (m, offset: number) =>
+            isInsideStringOrComment(currentText, offset) ? m : 'nullptr'
+          );
         } else if (issue.fix) {
           currentText = issue.fix;
         }

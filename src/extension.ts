@@ -46,9 +46,12 @@ export function activate(context: vscode.ExtensionContext) {
     if (!enabled) {
       statusBarItem.text = msg.statusOff;
       statusBarItem.tooltip = msg.statusTooltipOff;
+      statusBarItem.command = 'vscode-helper.toggle';
       statusBarItem.show();
       return;
     }
+
+    statusBarItem.command = 'vscode-helper.showSuggestions';
 
     if (!editor || !diagnosticsProvider.isSupportedDocument(editor.document)) {
       statusBarItem.text = msg.statusOk;
@@ -104,11 +107,21 @@ export function activate(context: vscode.ExtensionContext) {
 
   // ─── Event Handlers ─────────────────────────────────────────────────────────
 
-  // On Save
+  // On Save (with optional fixOnSave)
   context.subscriptions.push(
-    vscode.workspace.onDidSaveTextDocument((doc) => {
+    vscode.workspace.onDidSaveTextDocument(async (doc) => {
       const config = vscode.workspace.getConfiguration('vscodeHelper');
-      if (config.get<boolean>('enable', true) && config.get<boolean>('analyzeOnSave', true)) {
+      if (!config.get<boolean>('enable', true)) return;
+
+      const editor = vscode.window.activeTextEditor;
+      if (config.get<boolean>('fixOnSave', false) && editor && editor.document === doc) {
+        const fixed = await diagnosticsProvider.fixAll(editor);
+        if (fixed > 0) {
+          await doc.save();
+        }
+      }
+
+      if (config.get<boolean>('analyzeOnSave', true)) {
         diagnosticsProvider.analyze(doc);
         if (vscode.window.activeTextEditor?.document === doc) {
           decorationProvider.decorate(vscode.window.activeTextEditor);
@@ -276,6 +289,28 @@ export function activate(context: vscode.ExtensionContext) {
       vscode.window.showInformationMessage(
         `💡 [${issue.code}] ${issue.message}\n\n${msg.recommendation} ${issue.suggestion ?? ''}`
       );
+    }),
+
+    // 8. Analyze Entire Workspace
+    vscode.commands.registerCommand('vscode-helper.analyzeWorkspace', async () => {
+      const msg = getMsg();
+      const uris = await vscode.workspace.findFiles(
+        '**/*.{js,ts,jsx,tsx,py,java,c,cpp,h,hpp,go,rs,json,html,css,md}',
+        '**/{node_modules,.git,dist,out,.venv,build}/**',
+        100
+      );
+      let totalIssues = 0;
+      for (const uri of uris) {
+        const doc = await vscode.workspace.openTextDocument(uri);
+        const issues = diagnosticsProvider.analyze(doc);
+        totalIssues += issues.length;
+      }
+      const editor = vscode.window.activeTextEditor;
+      if (editor) {
+        decorationProvider.decorate(editor);
+        updateStatusBar(editor);
+      }
+      vscode.window.showInformationMessage(msg.workspaceComplete(uris.length, totalIssues));
     })
   );
 

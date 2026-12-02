@@ -277,4 +277,21 @@ it('detects Russian TODO/FIXME markers in comments', () => {
   assert.ok(jsIssues.some((i) => i.code === 'todo-comment' && i.message.includes('КОСТЫЛЬ')));
 });
 
+console.log('\nTesting Security & CSS Rules:');
+it('detects hardcoded API keys and secrets', () => {
+  const doc = mockDoc([
+    'const api_key = "sk-1234567890abcdef1234567890abcdef";'
+  ], 'typescript');
+  const issues = analyzeDocument(doc);
+  assert.ok(issues.some((i) => i.code === 'hardcoded-secret'));
+});
+
+it('detects !important in CSS', () => {
+  const doc = mockDoc([
+    '.btn { color: red !important; }'
+  ], 'css');
+  const issues = analyzeDocument(doc);
+  assert.ok(issues.some((i) => i.code === 'css-important'));
+});
+
 console.log(`\n🎉 All tests passed! (${passed}/${total})\n`);

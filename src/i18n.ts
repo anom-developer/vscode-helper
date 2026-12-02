@@ -87,6 +87,8 @@ export const I18N_STRINGS = {
 
     analysisComplete: (total: number, fixable: number) =>
       `VSCode Helper: Анализ завершён — найдено ${total} замечаний (${fixable} можно исправить автоматически).`,
+    workspaceComplete: (files: number, issues: number) =>
+      `VSCode Helper: Проверено файлов: ${files}, найдено замечаний: ${issues}.`,
     noActiveEditor: 'VSCode Helper: Нет активного файла для анализа.',
     noIssues: '✅ VSCode Helper: Замечаний не обнаружено! Чистый код.',
     noFixableIssues: 'VSCode Helper: Нет проблем, доступных для авто-исправления.',
@@ -126,6 +128,8 @@ export const I18N_STRINGS = {
 
     analysisComplete: (total: number, fixable: number) =>
       `VSCode Helper: Analysis complete — ${total} issue(s) found (${fixable} auto-fixable).`,
+    workspaceComplete: (files: number, issues: number) =>
+      `VSCode Helper: Scanned ${files} file(s), found ${issues} issue(s).`,
     noActiveEditor: 'VSCode Helper: No active editor to analyze.',
     noIssues: '✅ VSCode Helper: No issues found! Clean code.',
     noFixableIssues: 'VSCode Helper: No auto-fixable issues found.',

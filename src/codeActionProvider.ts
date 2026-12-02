@@ -43,17 +43,28 @@ export class HelperCodeActionProvider implements vscode.CodeActionProvider {
         actions.push(fixAction);
       }
 
-      // 2. Ignore / Suppress comment action
-      const commentPrefix = document.languageId === 'python' ? '# ' : '// ';
-      const suppressAction = new vscode.CodeAction(
-        msg.actionIgnoreLine(issue.code),
-        vscode.CodeActionKind.QuickFix
-      );
-      suppressAction.edit = new vscode.WorkspaceEdit();
-      const line = document.lineAt(issue.line);
-      const updatedText = `${line.text} ${commentPrefix}vscode-helper-disable-line ${issue.code}`;
-      suppressAction.edit.replace(document.uri, line.range, updatedText);
-      actions.push(suppressAction);
+      // 2. Ignore / Suppress comment action (skip JSON since JSON does not support comments)
+      if (document.languageId !== 'json') {
+        const suppressAction = new vscode.CodeAction(
+          msg.actionIgnoreLine(issue.code),
+          vscode.CodeActionKind.QuickFix
+        );
+        suppressAction.edit = new vscode.WorkspaceEdit();
+        const line = document.lineAt(issue.line);
+        let commentSuffix: string;
+        if (document.languageId === 'python') {
+          commentSuffix = `# vscode-helper-disable-line ${issue.code}`;
+        } else if (document.languageId === 'css') {
+          commentSuffix = `/* vscode-helper-disable-line ${issue.code} */`;
+        } else if (document.languageId === 'html' || document.languageId === 'markdown') {
+          commentSuffix = `<!-- vscode-helper-disable-line ${issue.code} -->`;
+        } else {
+          commentSuffix = `// vscode-helper-disable-line ${issue.code}`;
+        }
+        const updatedText = `${line.text} ${commentSuffix}`;
+        suppressAction.edit.replace(document.uri, line.range, updatedText);
+        actions.push(suppressAction);
+      }
 
       // 3. Explanation action
       if (issue.suggestion) {
