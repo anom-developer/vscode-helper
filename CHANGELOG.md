@@ -3,6 +3,20 @@
 All notable changes to **VSCode Helper** are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
+## [0.3.0] - 2026-12-02
+
+### Added
+- 🔍 **Workspace-Wide Analysis (`vscode-helper.analyzeWorkspace`)**: Scans up to 100 workspace files (excluding `node_modules`, `.git`, `dist`, `out`, `.venv`, `build`) and populates the Problems panel.
+- ⚡ **Auto-Fix on Save (`vscodeHelper.fixOnSave`)**: Optional setting to automatically apply safe fixes when saving a file.
+- 🔒 **Hardcoded Secret Detection (`hardcoded-secret`)**: Flags leaked API keys, tokens, and secrets (`sk-...`, `ghp_...`, `AKIA...`, etc.).
+- 🎨 **CSS Rule (`css-important`)**: Maintainability hint when `!important` is used in stylesheets.
+- 👥 **Contributors Guide (`CONTRIBUTORS.md`)** and crisp animated SVG demo (`media/demo.svg`).
+
+### Fixed
+- **Status Bar Toggle**: Clicking the status bar item when VSCode Helper is disabled now properly toggles it back on (`vscode-helper.toggle`).
+- **Language-Aware Suppression Comments**: `vscode-helper-disable-line` now uses `/* ... */` in CSS, `<!-- ... -->` in HTML/Markdown, `#` in Python, and is skipped in JSON.
+- **String-Safe `fixAll`**: `no-var`, `eqeqeq`, `no-debugger`, `py-bare-except`, `py-none-compare`, and `cpp-null` no longer modify matches inside strings or comments.
+
 ## [0.2.0] - 2026-11-01
 
 ### Added

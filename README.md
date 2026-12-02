@@ -11,7 +11,7 @@
     <img src="https://github.com/anom-developer/vscode-helper/actions/workflows/ci.yml/badge.svg" alt="CI Status" />
   </a>
   <a href="package.json">
-    <img src="https://img.shields.io/badge/version-0.2.0-00ff9d?style=for-the-badge" alt="Version 0.2.0" />
+    <img src="https://img.shields.io/badge/version-0.3.0-00ff9d?style=for-the-badge" alt="Version 0.3.0" />
   </a>
   <a href="package.json">
     <img src="https://img.shields.io/badge/VS_Code-%5E1.85.0-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white" alt="VS Code ^1.85.0" />
@@ -38,7 +38,7 @@
 
 <br/>
 
-<img src="media/demo.gif" alt="VSCode Helper Demo" width="100%" />
+<img src="media/demo.svg" alt="VSCode Helper Animated Demo" width="100%" />
 
 </div>
 

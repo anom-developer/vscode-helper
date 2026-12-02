@@ -2,7 +2,7 @@
   "name": "vscode-helper",
   "displayName": "VSCode Helper",
   "description": "Smart code highlighting, suggestions, error detection and auto-fix recommendations for JavaScript, TypeScript, Python, Java, C/C++, Go, and Rust",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "publisher": "anom-developer",
   "author": "anom-developer",
   "icon": "icon.png",

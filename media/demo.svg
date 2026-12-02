@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#131722"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00e5ff"/>
+      <stop offset="100%" stop-color="#00ff9d"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+    <style>
+      .mono { font-family: 'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace; font-size: 13.5px; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.45; }
+      }
+      @keyframes slideIn {
+        0%, 10% { opacity: 0; transform: translateY(8px); }
+        20%, 85% { opacity: 1; transform: translateY(0); }
+        95%, 100% { opacity: 0; transform: translateY(8px); }
+      }
+      @keyframes showFix {
+        0%, 45% { opacity: 0; }
+        52%, 90% { opacity: 1; }
+        97%, 100% { opacity: 0; }
+      }
+      @keyframes hideBug {
+        0%, 48% { opacity: 1; }
+        52%, 92% { opacity: 0; }
+        97%, 100% { opacity: 1; }
+      }
+      .anim-popup { animation: slideIn 8s ease-in-out infinite; }
+      .anim-fix { animation: showFix 8s ease-in-out infinite; }
+      .anim-bug { animation: hideBug 8s ease-in-out infinite; }
+      .anim-dot { animation: pulse 2s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <!-- Outer Window -->
+  <rect x="12" y="12" width="896" height="436" rx="14" fill="url(#bgGrad)" stroke="#262c3a" stroke-width="1.5" filter="url(#shadow)"/>
+
+  <!-- Title Bar -->
+  <path d="M12 26C12 18.268 18.268 12 26 12H894C901.732 12 908 18.268 908 26V48H12V26Z" fill="#161b26"/>
+  <line x1="12" y1="48" x2="908" y2="48" stroke="#262c3a" stroke-width="1"/>
+  <circle cx="34" cy="30" r="6" fill="#ff5f56"/>
+  <circle cx="54" cy="30" r="6" fill="#ffbd2e"/>
+  <circle cx="74" cy="30" r="6" fill="#27c93f"/>
+  <text x="460" y="34" text-anchor="middle" fill="#8b949e" font-size="12.5" font-weight="600" class="sans">Visual Studio Code — app.ts · VSCode Helper v0.3.0</text>
+
+  <!-- Editor Tab -->
+  <rect x="12" y="48" width="160" height="32" fill="#0d1117"/>
+  <rect x="12" y="48" width="160" height="2.5" fill="#00e5ff"/>
+  <text x="28" y="69" fill="#38bdf8" font-size="12" font-weight="700" class="sans">TS</text>
+  <text x="50" y="69" fill="#e6edf3" font-size="12.5" class="sans">app.ts</text>
+  <line x1="172" y1="48" x2="172" y2="80" stroke="#262c3a" stroke-width="1"/>
+  <line x1="12" y1="80" x2="908" y2="80" stroke="#262c3a" stroke-width="1"/>
+
+  <!-- Gutter -->
+  <rect x="12" y="80" width="48" height="338" fill="#0d1117"/>
+  <line x1="60" y1="80" x2="60" y2="418" stroke="#1f2430" stroke-width="1"/>
+  <g fill="#484f58" text-anchor="end" class="mono">
+    <text x="48" y="114">1</text>
+    <text x="48" y="144">2</text>
+    <text x="48" y="174">3</text>
+    <text x="48" y="204">4</text>
+    <text x="48" y="234">5</text>
+    <text x="48" y="264">6</text>
+    <text x="48" y="294">7</text>
+    <text x="48" y="324">8</text>
+    <text x="48" y="354">9</text>
+  </g>
+
+  <!-- Code Lines: BEFORE (Animated Bug State) -->
+  <g class="mono">
+    <text x="76" y="114" fill="#6e7681">// ⚡ Real-time diagnostics, secret guard &amp; 1-click auto-fix</text>
+
+    <!-- Line 2: var -> const -->
+    <g class="anim-bug">
+      <text x="76" y="144"><tspan fill="#ff7b72">var</tspan><tspan fill="#e6edf3"> user = </tspan><tspan fill="#a5d6ff">"Alice"</tspan><tspan fill="#e6edf3">;</tspan></text>
+      <path d="M76 149 Q80 146 84 149 T92 149 T100 149" stroke="#f59e0b" stroke-width="1.8" fill="none"/>
+    </g>
+    <g class="anim-fix">
+      <text x="76" y="144"><tspan fill="#ff7b72">const</tspan><tspan fill="#e6edf3"> user = </tspan><tspan fill="#a5d6ff">"Alice"</tspan><tspan fill="#e6edf3">;</tspan><tspan fill="#3fb950">  // ✓ Fixed [no-var]</tspan></text>
+    </g>
+
+    <!-- Line 3: == -> === -->
+    <g class="anim-bug">
+      <text x="76" y="174"><tspan fill="#ff7b72">if</tspan><tspan fill="#e6edf3"> (status </tspan><tspan fill="#f59e0b">==</tspan><tspan fill="#79c0ff"> null</tspan><tspan fill="#e6edf3">) {</tspan></text>
+      <path d="M167 179 Q171 176 175 179 T183 179" stroke="#f59e0b" stroke-width="1.8" fill="none"/>
+    </g>
+    <g class="anim-fix">
+      <text x="76" y="174"><tspan fill="#ff7b72">if</tspan><tspan fill="#e6edf3"> (status </tspan><tspan fill="#3fb950">===</tspan><tspan fill="#79c0ff"> null</tspan><tspan fill="#e6edf3">) {</tspan><tspan fill="#3fb950">  // ✓ Fixed [eqeqeq]</tspan></text>
+    </g>
+
+    <!-- Line 4: hardcoded secret -->
+    <g class="anim-bug">
+      <text x="76" y="204"><tspan fill="#e6edf3">  </tspan><tspan fill="#ff7b72">const</tspan><tspan fill="#e6edf3"> api_key = </tspan><tspan fill="#ffa657">"sk-9f8a7b6c5d4e3f2a1b0c"</tspan><tspan fill="#e6edf3">;</tspan></text>
+      <path d="M212 209 Q217 206 222 209 T232 209 T242 209 T252 209 T262 209 T272 209 T282 209" stroke="#ef4444" stroke-width="2" fill="none"/>
+    </g>
+    <g class="anim-fix">
+      <text x="76" y="204"><tspan fill="#e6edf3">  </tspan><tspan fill="#ff7b72">const</tspan><tspan fill="#e6edf3"> api_key = process.env.API_KEY;</tspan><tspan fill="#3fb950"> // 🔒 Safe</tspan></text>
+    </g>
+
+    <!-- Line 5: debugger -->
+    <g class="anim-bug">
+      <text x="76" y="234"><tspan fill="#e6edf3">  </tspan><tspan fill="#ff7b72">debugger</tspan><tspan fill="#e6edf3">;</tspan></text>
+      <path d="M92 239 Q97 236 102 239 T112 239 T122 239 T132 239 T142 239 T152 239" stroke="#ef4444" stroke-width="1.8" fill="none"/>
+    </g>
+    <g class="anim-fix">
+      <text x="76" y="234" fill="#3fb950">  // ✓ Removed debugger [no-debugger]</text>
+    </g>
+
+    <text x="76" y="264" fill="#e6edf3">}</text>
+
+    <text x="76" y="304" fill="#6e7681"># Python: except: · == None · mutable defaults</text>
+    <text x="76" y="334" fill="#6e7681">// Java, C/C++, Go, Rust, CSS (!important), Cyrillic Homoglyphs</text>
+    <text x="76" y="364" fill="#8b949e">// Workspace Scan: Ctrl+Shift+P → Analyze Entire Workspace</text>
+  </g>
+
+  <!-- Floating Quick Fix Card -->
+  <g class="anim-popup" filter="url(#shadow)">
+    <rect x="520" y="98" width="364" height="174" rx="10" fill="#161b26" stroke="#30363d" stroke-width="1.5"/>
+    <rect x="520" y="98" width="364" height="34" rx="10" fill="#1f2430"/>
+    <rect x="520" y="120" width="364" height="12" fill="#1f2430"/>
+    <text x="536" y="120" fill="#00e5ff" font-size="12.5" font-weight="700" class="sans">💡 Quick Fix (Ctrl + .)  ·  VSCode Helper</text>
+
+    <rect x="530" y="142" width="344" height="32" rx="6" fill="#0e4429" stroke="#2ea043" stroke-width="1"/>
+    <text x="544" y="163" fill="#ffffff" font-size="12.5" font-weight="600" class="sans">🔧 Fix: no-var  (var → const)</text>
+
+    <rect x="530" y="182" width="344" height="30" rx="6" fill="#1c212b"/>
+    <text x="544" y="201" fill="#c9d1d9" font-size="12" class="sans">✨ Fix all auto-fixable issues in file</text>
+
+    <rect x="530" y="218" width="344" height="30" rx="6" fill="#1c212b"/>
+    <text x="544" y="237" fill="#c9d1d9" font-size="12" class="sans">🔒 Secret detected: move key to process.env</text>
+  </g>
+
+  <!-- Status Bar -->
+  <path d="M12 418H908V434C908 441.732 901.732 448 894 448H26C18.268 448 12 441.732 12 434V418Z" fill="#007acc"/>
+  <rect x="12" y="418" width="44" height="30" fill="#16825d"/>
+  <text x="27" y="437" fill="#ffffff" font-size="12" font-weight="700" class="sans">⚡</text>
+
+  <g class="anim-bug">
+    <circle cx="80" cy="433" r="4.5" fill="#fbbf24" class="anim-dot"/>
+    <text x="92" y="437" fill="#ffffff" font-size="12" font-weight="600" class="sans">Helper: 4 issues (3 fixable)</text>
+  </g>
+  <g class="anim-fix">
+    <circle cx="80" cy="433" r="4.5" fill="#00ff9d"/>
+    <text x="92" y="437" fill="#ffffff" font-size="12" font-weight="600" class="sans">✓ Helper: OK · Clean Code</text>
+  </g>
+
+  <text x="890" y="437" text-anchor="end" fill="#e6edf3" font-size="12" class="sans">TypeScript · UTF-8 · EN/RU</text>
+</svg>
